@@ -7,7 +7,7 @@ const elgame = document.querySelector('#game-area');
 const btnbet = document.querySelector('#btn-bet');
 const btnspin = document.querySelector('#btn-spin');
 const btnputmn = document.querySelector('#btn-putmoney');
-///////////////////////////////////////////////////////////////////////
+
 let money = 0;
 let bet = 1;
 let betstep = 0;
@@ -17,14 +17,14 @@ const arr = ['🍏','🍎','🍐','🍊','🍋','🍌','🍉','🍇','🍓','�
 function getItem(i){
     return arr[i];
 }
-///////////////////////////////////////////////////////////
+
 const cols = document.querySelectorAll('.column');
 const col1 = cols[0];
 const col2 = cols[1];
 const col3 = cols[2];
 const col4 = cols[3];
 const col5 = cols[4];
-//////////////////////////////////////////////////////////
+
 btnputmn.addEventListener('click',()=>{
     if(money == 0){
         money = 1000;
@@ -32,9 +32,9 @@ btnputmn.addEventListener('click',()=>{
         startGame();
     }
 },false);
-//////////////////////////////////////////////////////////
+
 function startGame(){
-    ///////////////////////////////////////////////////////////
+    
     function showMoney(){
         elwin.style.display = 'none';
         elmoney.style.display = '';
@@ -50,14 +50,14 @@ function startGame(){
             enableBtns();
         }, 2000);
     }
-    ///////////////////////////////////////////////////////////
+    
     var audioCash = new Audio('media/cash.mp3');
     var audioClick = new Audio('media/click.mp3');
     var audioSpin = new Audio('media/spin.mp3');
     var audioWin = new Audio('media/win.mp3');
     var audioOver = new Audio('media/over.mp3');
     audioCash.play();
-    // Change Bet
+    
     function setBet(){
         audioClick.play();
         betstep++;
@@ -71,8 +71,8 @@ function startGame(){
         elmoney.classList.remove('col-red');
     }
     btnbet.addEventListener('click',setBet,false);
-    //////////////////////////////////////////////////////////
-    // Create Items
+
+
     function getRandomInt(){
         var max = arr.length;
         return Math.floor(Math.random()*max);
@@ -93,16 +93,16 @@ function startGame(){
         addItems(col4,40);
         addItems(col5,50);
     }
-    /////////////////////////////////////////////////////////
-    // Get first items
+    
+   
     function getStartItems(){
         for(const c of cols){
             addItems(c,3);
         }
     }
     getStartItems();
-    /////////////////////////////////////////////////////////
-    // Check Money
+
+
     function checkMoney(){
         if(money > 0 && money >= bet){
             return true;
@@ -116,18 +116,18 @@ function startGame(){
             return false;
         }
     }
-    /////////////////////////////////////////////////////////
-    // Disabled buttons
+    
+
     function disableBtns(){
         btnbet.setAttribute('disabled','1');
         btnspin.setAttribute('disabled','1');
     }
-    // Enabled buttons
+    
     function enableBtns(){
         btnbet.removeAttribute('disabled');
         btnspin.removeAttribute('disabled');
     }
-    // Spin
+    
     function Spin(){
         var check = checkMoney();
         if(check){
@@ -160,8 +160,8 @@ function startGame(){
         }
     }
     btnspin.addEventListener('click',Spin,false);
-    /////////////////////////////////////////////////////////
-    // Check Win
+
+    
     function checkWin(){
         var arrLine1 = [];
         var arrLine2 = [];
